@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apidae Farming Company Ltd.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+        <script type="text/javascript">
+            (function(){
+            emailjs.init("mriCbi1KxM-c7AabD");
+            })();
+        </script>
+    
+    <style>
+        :root {
+            --primary: #fbbf24;
+            --primary-dark: #d97706;
+            --secondary: #1e293b;
+            --white: #ffffff;
+            --light-bg: #fffcf2;
+            --transition: all 0.4s ease;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Outfit', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body { 
+            background-color: var(--light-bg); 
+            color: var(--secondary); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- HERO SLIDESHOW --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: -2;
+        }
+
+        .hero-slide.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        .hero-content h1 { 
+            font-size: clamp(2.5rem, 8vw, 4rem); 
+            font-weight: 700; 
+            margin-bottom: 15px; 
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section { padding: 80px 8%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; }
+
+        /* --- ABOUT & STATS --- */
+        #about-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(217, 119, 6, 0.1);
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-bar {
+            display: flex;
+            justify-content: space-around;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 60px 8%;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .exp-item h2 { font-size: 3rem; color: var(--white); }
+
+        /* --- PRODUCTION PROCESS --- */
+        .process-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px;
+        }
+        .process-step {
+            text-align: center; 
+            padding: 30px; 
+            background: white; 
+            border-radius: 15px; 
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .step-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+
+        /* --- GALLERY SLIDESHOW --- */
+        .gallery-container {
+            position: relative; 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            overflow: hidden; 
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .gallery-slide { display: none; width: 100%; height: 500px; object-fit: cover; }
+        .gallery-slide.active { display: block; animation: fadeEffect 0.8s; }
+
+        /* --- PRODUCTS --- */
+        .products-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; 
+        }
+
+        .card { 
+            background: white; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            transition: var(--transition); 
+            text-align: center; 
+            padding-bottom: 25px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+        }
+
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+
+        /* --- BLOG --- */
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .blog-post {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials { 
+            background: var(--secondary); 
+            color: white; 
+            padding: 80px 8%; 
+            text-align: center; 
+        }
+        .testimonial-card { max-width: 700px; margin: 0 auto; display: none; }
+        .testimonial-card.active { display: block; animation: slideUp 0.5s; }
+        .stars { color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea {
+            padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;
+        }
+
+        .btn { 
+            display: inline-block;
+            padding: 15px 35px; 
+            background: var(--primary); 
+            color: var(--secondary); 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            transition: var(--transition); 
+            text-decoration: none;
+        }
+
+        .btn:hover { background: var(--white); transform: translateY(-3px); }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 8% 30px;
+            text-align: center;
+        }
+        .whatsapp-footer-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeEffect { from {opacity: 0.4} to {opacity: 1} }
+        @keyframes slideUp { from {transform: translateY(20px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div style="font-weight: 700; font-size: 1.5rem;">🍯 Apidae Farming Company Ltd</div>
+        <div class="nav-links">
+            <a href="#products" style="margin-right: 20px; text-decoration: none; color: var(--secondary); font-weight: 600;">Shop</a>
+            <a href="#contact" class="btn" style="padding: 10px 20px;">Order Now</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-slide active" style="background-image: url('hero1.jpg')"></div>
+        <div class="hero-slide" style="background-image: url('hero2.jpg')"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1>Pure. Raw. Unfiltered.</h1>
+            <p style="font-size: 1.4rem; margin-bottom: 25px;">Experience the 12-year tradition of quality.</p>
+            <a href="#products" class="btn">Shop the Collection</a>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div id="about-container">
+            <p>
+                At Golden Hive, we are passionate about bringing you the finest organic honey straight from the heart of Tanzania.
+                With over 12 years of experience, we have built strong relationships with local bee farms to ensure that every jar of our honey is pure,
+                raw, and unfiltered. Whether you're drizzling it on your morning toast or using it as a natural sweetener, 
+                Golden Hive Honey is nature's perfect gift.
+            </p>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="experience-bar">
+        <div class="exp-item"><h2>12+</h2><p>Years Experience</p></div>
+        <div class="exp-item"><h2>50+</h2><p>Local Bee Farms</p></div>
+        <div class="exp-item"><h2>15k+</h2><p>Happy Customers</p></div>
+    </div>
+
+    <!-- PRODUCTION PROCESS -->
+    <section id="production">
+        <h2 class="section-title">How It's Produced</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <span class="step-icon">🐝</span>
+                <h3>Sustainable Beekeeping</h3>
+                <p>Our bees forage in protected organic forests, ensuring zero chemical contact.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-icon">🍯</span>
+                <h3>Cold Extraction</h3>
+                <p>We never heat our honey. It is extracted at room temperature to keep all enzymes alive.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-icon">✨</span>
+                <h3>Minimal Filtering</h3>
+                <p>We only remove large particles, leaving healthy pollen and propolis intact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SLIDESHOW -->
+    <section style="background: #fff;">
+        <h2 class="section-title">Life at the Hive</h2>
+        <div class="gallery-container">
+            <img src="image1.jpg" class="gallery-slide active">
+            <img src="image2.jpg" class="gallery-slide">
+            <img src="image4.jpg" class="gallery-slide">
+            <img src="image5.jpg" class="gallery-slide">
+            <img src="image6.jpg" class="gallery-slide">
+            <img src="image7.jpg" class="gallery-slide">
+            <img src="image8.jpg" class="gallery-slide">
+            <img src="image9.jpg" class="gallery-slide">
+            <img src="image10.jpg" class="gallery-slide">
+            <img src="image11.jpg" class="gallery-slide">
+            <img src="image12.jpg" class="gallery-slide">
+            <img src="image13.jpg" class="gallery-slide">
+            <img src="image14.jpg" class="gallery-slide">
+            <img src="image15.jpg" class="gallery-slide">
+            <img src="image16.jpg" class="gallery-slide">
+            <img src="image17.jpg" class="gallery-slide">
+            <img src="image18.jpg" class="gallery-slide">
+            <img src="image19.jpg" class="gallery-slide">
+            <img src="image20.jpg" class="gallery-slide">
+            <img src="image21.jpg" class="gallery-slide">
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: gray;">Harvesting season in Masasi, Mtwara</p>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section id="products">
+        <h2 class="section-title">Our Premium Harvest</h2>
+        <div class="products-grid">
+            <div class="card">
+                <img src="500ml.jpg" alt="500ml">
+                <h3 style="margin: 15px 0;">500ml Harvest</h3>
+                <p style="color: var(--primary-dark); font-weight: 700;">TZS 10,000</p><br>
+                <button class="btn" onclick="order('500ml Honey')">Order Now</button>
+            </div>
+            <div class="card">
+                <img src="1L.jpg" alt="1L">
+                <h3 style="margin: 15px 0;">1 Litre Harvest</h3>
+                <p style="color: var(--primary-dark); font-weight: 700;">TZS 18,000</p><br>
+                <button class="btn" onclick="order('1 Litre Honey')">Order Now</button>
+            </div>
+            <div class="card">
+                <img src="5L.jpg" alt="5L">
+                <h3 style="margin: 15px 0;">5 Litre Harvest</h3>
+                <p style="color: var(--primary-dark); font-weight: 700;">TZS 85,000</p><br>
+                <button class="btn" onclick="order('5 Litre Honey')">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section class="blog" style="background: #fff;">
+        <h2 class="section-title">Honey Wisdom</h2>
+        <div class="blog-container">
+            <div class="blog-post">
+                <h3>Benefits of Natural Honey</h3>
+                <small>May 4, 2026</small>
+                <p>Natural honey boosts immunity, improves digestion, and provides clean energy.</p>
+                <br><button class="btn" style="padding: 8px 20px;">Read More</button>
+            </div>
+            <div class="blog-post">
+                <h3>The "Raw" Difference</h3>
+                <small>May 2, 2026</small>
+                <p>Why unfiltered honey contains more nutrients than commercial grocery honey.</p>
+                <br><button class="btn" style="padding: 8px 20px;">Read More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <h2 class="section-title" style="color: white;">What Our Family Says</h2>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-card active">
+            <p>"The best honey I've tasted in Tanzania. You can tell it's truly organic and not mixed with sugar!"</p>
+            <h4 style="margin-top: 15px;">— Amina J., Dar es Salaam</h4>
+        </div>
+        <div class="testimonial-card">
+            <p>"My kids love the honeycomb. It's our go-to for morning tea and boosting immunity."</p>
+            <h4 style="margin-top: 15px;">— David K., Arusha</h4>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Contact Details</h3><br>
+                <p><strong>Email:</strong> Apidaefarming@gmail.com</p>
+                <p><strong>Phone:</strong> +255 765 583 354</p>
+                <p><strong>Location:</strong> TK-Masasi, Mtwara, Tanzania</p>
+            </div>
+            <form class="contact-form" id="contact-form">
+                <input type="text" name="contact-name" placeholder="Your Name" required>
+                <input type="email" name="contact-email" placeholder="Your Email" required>
+                <textarea name="contact-message" placeholder="How can we help you?" rows="5" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Apidae Farming Company Ltd</h3>
+        <p style="margin-top: 10px; color: #94a3b8;">Quality you can trust, straight from the heart of Tanzania.</p>
+        
+        <a href="https://wa.me/255765583354" class="whatsapp-footer-btn" target="_blank">
+            Chat on WhatsApp
+        </a>
+        
+        <div style="margin-top: 20px; border-top: 1px solid #334155; padding-top: 20px;">
+            <p style="color: #64748b; font-size: 0.9rem;">&copy; 2026 Apidae Farming. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+    (function() {
+        emailjs.init("mriCbi1KxM-c7AabD");
+    })();
+
+    window.onload = function() {
+        // 1. Hero Slideshow Logic
+        let heroIdx = 0;
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        if (heroSlides.length > 0) {
+            setInterval(() => {
+                heroSlides[heroIdx].classList.remove('active');
+                heroIdx = (heroIdx + 1) % heroSlides.length;
+                heroSlides[heroIdx].classList.add('active');
+            }, 5000);
+        }
+
+        // 2. Gallery Slideshow Logic
+        let galleryIdx = 0;
+        const gallerySlides = document.querySelectorAll('.gallery-slide');
+        if (gallerySlides.length > 0) {
+            setInterval(() => {
+                gallerySlides[galleryIdx].classList.remove('active');
+                galleryIdx = (galleryIdx + 1) % gallerySlides.length;
+                gallerySlides[galleryIdx].classList.add('active');
+            }, 3500);
+        }
+
+        // 3. Testimonial Logic
+        let testIdx = 0;
+        const testCards = document.querySelectorAll('.testimonial-card');
+        if (testCards.length > 0) {
+            setInterval(() => {
+                testCards[testIdx].classList.remove('active');
+                testIdx = (testIdx + 1) % testCards.length;
+                testCards[testIdx].classList.add('active');
+            }, 4500);
+        }
+
+        // 4. Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const serviceID = 'service_uf3tsvr';
+                const templateID = 'template_d21mpf3';
+
+                // Change button text to show it's working
+                const btn = contactForm.querySelector('button');
+                const originalBtnText = btn.innerHTML;
+                btn.innerHTML = 'Sending...';
+                btn.disabled = true;
+
+                emailjs.sendForm(serviceID, templateID, this)
+                    .then(() => {
+                        btn.innerHTML = originalBtnText;
+                        btn.disabled = false;
+                        alert('Message Sent successfully!');
+                        contactForm.reset(); // Clears the form after success
+                    }, (error) => {
+                        btn.innerHTML = originalBtnText;
+                        btn.disabled = false;
+                        alert('Failed to send: ' + JSON.stringify(error));
+                    });
+            });
+        }
+    };
+
+    // 5. WhatsApp Order Function
+    function order(product) {
+        const phone = "255765583354";
+        const message = encodeURIComponent(`Hi Apidae Farming! I am interested in ordering: ${product}.`);
+        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+    </script>
+</body>
+</html>
